@@ -15,8 +15,20 @@
 | `erdos_393_of_statement` | `AbcInequalityRationals.Statement → FC_erdos_393` | propext, Classical.choice, Quot.sound |
 | `erdos_393` | the same from Alpöge's statement | also `sorryAx` until his proof is released |
 
+**Other theorems of the formal-conjectures file** (`AbcCond/Erdos393Variants.lean`). `f(n) → ∞` makes each set `{n | f n = m}` finite, which gives:
+
+| Theorem | formal-conjectures statement | Axioms |
+|---|---|---|
+| `erdos_393_not_infinitely_often_one_of_abc` | `MasserOesterle → ¬ erdos_393.variants.infinitely_often_one` (f(n) = 1 only finitely often) | propext, Classical.choice, Quot.sound |
+| `erdos_393_berend_osgood_of_abc` | `MasserOesterle → erdos_393.variants.berend_osgood` (density 0) | propext, Classical.choice, Quot.sound |
+| `erdos_393_bui_pratt_zaharescu_of_abc` | `MasserOesterle → erdos_393.variants.bui_pratt_zaharescu` (O(N^{33/34})) | propext, Classical.choice, Quot.sound |
+| the same three without `_of_abc` | from Alpöge's statement | also `sorryAx` until his proof is released |
+| `one_le_f`, `f_three`, `f_seven_le_two`, `f_le_sub_two`, `f_one` | the five `category test` theorems, with the formal-conjectures proofs | propext, Classical.choice, Quot.sound |
+
+Berend–Osgood (1992) and Bui–Pratt–Zaharescu (2023) prove their variants without abc; no public Lean proof of those exists. The statements, `Set.HasDensity` (`AbcCond/FCDensity.lean`) and the five tests are copied from formal-conjectures (The Formal Conjectures Authors, Apache-2.0).
+
 **Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
 
-**License.** Apache-2.0 for `AbcCond/`. `AbcCond/Erdos393.lean` is adapted from Daniel Veljjanoski's Apache-2.0 work; its header keeps his notice and lists the changes. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
+**License.** Apache-2.0 for `AbcCond/`. `AbcCond/Erdos393.lean` is adapted from Daniel Veljjanoski's Apache-2.0 work; its header keeps his notice and lists the changes. `AbcCond/FCDensity.lean` and parts of `AbcCond/Erdos393Variants.lean` are copied from formal-conjectures; their headers keep its notice. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
 
 Max Guillabert (CRX), 8 December 2026.
