@@ -2,7 +2,7 @@
 
 **Credit.** The proof is due to Daniel Veljjanoski (`github.com/veljjanoski/erdos393-palomar`, commit `ec05768`, Apache-2.0; Palomar entry PALOMAR-2026-11-02-000011). It formalises Luca's argument (Glas. Mat. Ser. III 37 (2002), Proposition 1) for the polynomials ∏_{i∈T} (x + i). erdosproblems.com notes that Luca's theorem gives #393 under abc. This repository ports his proof to Lean v4.37.0-rc1 and Mathlib `31ce06ea` and connects it to the abc statement released by L. Alpöge.
 
-**Statement.** Erdős Problem #393, `f(n) → ∞`, copied verbatim from formal-conjectures (`ErdosProblems/393.lean`, `erdos_393`) as `FC_erdos_393`, with the definition `f` copied verbatim.
+**Statement.** Erdős Problem #393, `f(n) → ∞`, copied verbatim from formal-conjectures (`ErdosProblems/393.lean`, `erdos_393`) as `FC_erdos_393`, with the definition `f` copied verbatim. The site also asks how f(n) behaves. Under abc, n − O(log n) ≤ f(n) ≤ n − 2: a sketch by T. Tao (2025) and a write-up by Turturean (2026), both on the erdosproblems forum thread for #393. This repository does not formalise that estimate.
 
 **Hypothesis.** The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, copied byte for byte; its proof is not yet released). `abcFinite_of_masserOesterle` derives the formal-conjectures form `ABC.abc` (`ABCFinite`).
 
