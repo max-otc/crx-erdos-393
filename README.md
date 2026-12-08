@@ -4,7 +4,7 @@
 
 **Statement.** Erdős Problem #393, `f(n) → ∞`, copied verbatim from formal-conjectures (`ErdosProblems/393.lean`, `erdos_393`) as `FC_erdos_393`, with the definition `f` copied verbatim. The site also asks how f(n) behaves. Under abc, n − O(log n) ≤ f(n) ≤ n − 2: a sketch by T. Tao (2025) and a write-up by Turturean (2026), both on the erdosproblems forum thread for #393. This repository does not formalise that estimate.
 
-**Hypothesis.** The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, copied byte for byte; its proof is not yet released). `abcFinite_of_masserOesterle` derives the formal-conjectures form `ABC.abc` (`ABCFinite`).
+**Hypothesis.** The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, fetched by `fetch-alpoge.sh` and checked by SHA-256; its proof is not yet released). `abcFinite_of_masserOesterle` derives the formal-conjectures form `ABC.abc` (`ABCFinite`).
 
 **Theorems** (`AbcCond/Erdos393.lean`, namespace `AbcCond.Erdos393`):
 
@@ -27,7 +27,7 @@
 
 Berend–Osgood (1992) and Bui–Pratt–Zaharescu (2023) prove their variants without abc; no public Lean proof of those exists. The statements, `Set.HasDensity` (`AbcCond/FCDensity.lean`) and the five tests are copied from formal-conjectures (The Formal Conjectures Authors, Apache-2.0).
 
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
+**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `./fetch-alpoge.sh && lake exe cache get && lake build`.
 
 **License.** Apache-2.0 for `AbcCond/`. `AbcCond/Erdos393.lean` is adapted from Daniel Veljjanoski's Apache-2.0 work; its header keeps his notice and lists the changes. `AbcCond/FCDensity.lean` and parts of `AbcCond/Erdos393Variants.lean` are copied from formal-conjectures; their headers keep its notice. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
 
