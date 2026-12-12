@@ -1,4 +1,10 @@
-# Erdős Problem #393, conditional on the abc conjecture
+# Erdős Problem #393: Lean 4 proof
+
+Lean-checked proof, conditional on abc, public here since 8 Dec 2026 (https://github.com/max-otc/crx-erdos-393, commit b9ea551), a port of Daniel Veljjanoski's proof (PALOMAR-2026-11-02-000011). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
+
+**Version 2 (12 December 2026).** Branch `palomar-v2`, commit [bf7b1fe](https://github.com/max-otc/crx-erdos-393/tree/bf7b1fee8c98bc50e409d799e8b0b62aa73638ec): `Erdos393.erdos_393` (f(n) → ∞) and the negation of `Erdos393.erdos_393.variants.infinitely_often_one`, with the abc theorem of openai/math (commit 0a7d702) in place of the hypothesis.
+
+## Version 1 (8 December 2026)
 
 **Credit.** The proof is due to Daniel Veljjanoski (`github.com/veljjanoski/erdos393-palomar`, commit `ec05768`, Apache-2.0; Palomar entry PALOMAR-2026-11-02-000011). It formalises Luca's argument (Glas. Mat. Ser. III 37 (2002), Proposition 1) for the polynomials ∏_{i∈T} (x + i). erdosproblems.com notes that Luca's theorem gives #393 under abc. This repository ports his proof to Lean v4.37.0-rc1 and Mathlib `31ce06ea` and connects it to the abc statement released by L. Alpöge.
 
