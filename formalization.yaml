@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 393"
+  description: "A Lean 4 proof of Erdős Problem 393 in its formal-conjectures form: f(n) → ∞, where f(n) is the least m ≥ 1 such that n! = a₁⋯a_t with a₁ < ⋯ < a_t = a₁ + m. A second theorem proves that f(n) = 1 for only finitely many n, the negation of the formal-conjectures variant infinitely_often_one. The proof is Daniel Veljjanoski's Lean formalization of Luca's argument (2002, Proposition 1), ported to Lean v4.34.1. The abc input is the abc theorem of openai/math (commit 0a7d702, 12 December 2026), in its constant form."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D41"
+    - "11B65"
+sources:
+  - title: "The Diophantine equation P(x) = n! and a result of M. Overholt"
+    authors:
+      - "F. Luca"
+    type: "article"
+    id: "Glas. Mat. Ser. III 37 (2002), 269-273"
+    location: "Proposition 1"
+    relationship: "formalizes"
+    note: "Under abc, P(x) = n! has finitely many solutions for every P in Z[x] of degree at least 2. The Lean proof applies the argument to the polynomials ∏_{i∈T} (x + i)."
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - "P. Erdős"
+      - "R. L. Graham"
+    type: "book"
+    id: "Monographies de L'Enseignement Mathématique 28 (1980)"
+    location: "p. 76"
+    relationship: "background"
+    note: "Source of the problem and of the question whether f(n) = 1 for infinitely many n."
+  - title: "The abc conjecture (Masser-Oesterlé), as stated in formal-conjectures `ABC.abc`"
+    authors:
+      - "D. W. Masser"
+      - "J. Oesterlé"
+    type: "conjecture"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
+    relationship: "background"
+    note: "The derivation uses the finiteness form `ABC.abc` (`AbcCond.ABCFinite`), obtained from the constant form `ABC.abc.variants.lt_constant_mul` (`AbcCond.MasserOesterle`)."
+  - title: "Erdős Problem 393"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/393"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (505 files under OAI/, Apache-2.0) is copied verbatim and built from source; OAI/SHA256SUMS lists the files."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011"
+    relationship: "adapts"
+    note: "D. Veljjanoski, Lean proof of f(n) → ∞ from the abc conjecture (repository veljjanoski/erdos393-palomar, commit ec05768, Apache-2.0). Derivations.lean ports it to Lean v4.34.1 and Mathlib d13f23b7; its header keeps his notice and lists the changes."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/393.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos393.erdos_393` and `Erdos393.erdos_393.variants.infinitely_often_one`, with the definition `Erdos393.f`. `Erdos393.f` and `Erdos393.erdos_393` are copied verbatim; the second compared theorem is the negation of `infinitely_often_one`."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
+    relationship: "other"
+    note: "formal-conjectures `ABC.abc` and `ABC.radical`: the finiteness form of abc used by the derivation (`AbcCond.ABCFinite`, `AbcCond.radical`)."
+status:
+  scope: "Erdős Problem 393 (f(n) → ∞) and the negation of its variant infinitely_often_one, with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied verbatim under OAI/ and built from source."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos393.erdos_393"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos393.erdos_393.variants.not_infinitely_often_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The port and the Lean development around Veljjanoski's proof were written by AI systems (Claude models, Anthropic; the port to Lean v4.34.1 with Codex, OpenAI) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the port."
+fidelity:
+  divergences: "`Erdos393.erdos_393` is formal-conjectures `Erdos393.erdos_393`, verbatim. formal-conjectures states the open question of Erdős and Graham as `Erdos393.erdos_393.variants.infinitely_often_one : {n : ℕ | f n = 1}.Infinite`; this entry proves its negation, `Erdos393.erdos_393.variants.not_infinitely_often_one : ¬ ({n : ℕ | f n = 1}.Infinite)`, with the definition `f` verbatim. The name differs from formal-conjectures because the proved statement is the negation."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.34.1 with Mathlib d13f23b7, against the openai/math files at commit 0a7d702, of the development this package is cut from: both theorems check with the axioms propext, Classical.choice and Quot.sound. This package was not built separately before submission; Palomar's Comparator check builds it. No human referee has reviewed the port."
+acknowledgements: "Research process run by CRX (https://crxfx.com). The proof of f(n) → ∞ from abc is Daniel Veljjanoski's."

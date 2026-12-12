@@ -1,34 +1,17 @@
-# Erdős Problem #393, conditional on the abc conjecture
+# Erdős Problem #393: Lean 4 proof
 
-**Credit.** The proof is due to Daniel Veljjanoski (`github.com/veljjanoski/erdos393-palomar`, commit `ec05768`, Apache-2.0; Palomar entry PALOMAR-2026-11-02-000011). It formalises Luca's argument (Glas. Mat. Ser. III 37 (2002), Proposition 1) for the polynomials ∏_{i∈T} (x + i). erdosproblems.com notes that Luca's theorem gives #393 under abc. This repository ports his proof to Lean v4.37.0-rc1 and Mathlib `31ce06ea` and connects it to the abc statement released by L. Alpöge.
+Lean-checked proof, conditional on abc, public here since 8 Dec 2026 (https://github.com/max-otc/crx-erdos-393, commit b9ea551), a port of Daniel Veljjanoski's proof (PALOMAR-2026-11-02-000011). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
 
-**Statement.** Erdős Problem #393, `f(n) → ∞`, copied verbatim from formal-conjectures (`ErdosProblems/393.lean`, `erdos_393`) as `FC_erdos_393`, with the definition `f` copied verbatim. The site also asks how f(n) behaves. Under abc, n − O(log n) ≤ f(n) ≤ n − 2: a sketch by T. Tao (2025) and a write-up by Turturean (2026), both on the erdosproblems forum thread for #393. This repository does not formalise that estimate.
+**Result.** `Challenge.lean` states, and `Solution.lean` proves, Erdős Problem 393 in its formal-conjectures form (`Erdos393.erdos_393`, commit 599cfdf): f(n) → ∞, where f(n) is the least m ≥ 1 such that n! = a₁⋯a_t with a₁ < ⋯ < a_t = a₁ + m. A second theorem, `Erdos393.erdos_393.variants.not_infinitely_often_one`, proves that f(n) = 1 for only finitely many n: the negation of formal-conjectures `Erdos393.erdos_393.variants.infinitely_often_one`. Axioms: propext, Classical.choice, Quot.sound.
 
-**Hypothesis.** The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, fetched by `fetch-alpoge.sh` and checked by SHA-256; its proof is not yet released). `abcFinite_of_masserOesterle` derives the formal-conjectures form `ABC.abc` (`ABCFinite`).
+**Proof.** The proof is due to Daniel Veljjanoski (`github.com/veljjanoski/erdos393-palomar`, commit `ec05768`, Apache-2.0; Palomar entry PALOMAR-2026-11-02-000011). It formalises Luca's argument (Glas. Mat. Ser. III 37 (2002), Proposition 1) for the polynomials ∏_{i∈T} (x + i); erdosproblems.com notes that Luca's theorem gives #393 under abc. `Derivations.lean` ports his proof to Lean v4.34.1 and Mathlib `d13f23b7` and keeps his notice. The abc input is `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` from openai/math (https://github.com/openai/math, commit 0a7d702).
 
-**Theorems** (`AbcCond/Erdos393.lean`, namespace `AbcCond.Erdos393`):
+**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (505 files), copied verbatim from `lean/` of openai/math at commit 0a7d702, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
 
-| Theorem | Statement | Axioms |
-|---|---|---|
-| `erdos_393_variants_luca` | `ABCFinite → Tendsto f atTop atTop` (formal-conjectures `erdos_393.variants.luca`) | propext, Classical.choice, Quot.sound |
-| `erdos_393_of_abc` | `MasserOesterle → FC_erdos_393` | propext, Classical.choice, Quot.sound |
-| `erdos_393_of_statement` | `AbcInequalityRationals.Statement → FC_erdos_393` | propext, Classical.choice, Quot.sound |
-| `erdos_393` | the same from Alpöge's statement | also `sorryAx` until his proof is released |
+**Build.** Lean v4.34.1, Mathlib `d13f23b7`: `lake exe cache get && lake build`.
 
-**Other theorems of the formal-conjectures file** (`AbcCond/Erdos393Variants.lean`). `f(n) → ∞` makes each set `{n | f n = m}` finite, which gives:
+**History.** Branch `main` holds the 8 December 2026 version, which proved the same statement from the abc conjecture as a hypothesis.
 
-| Theorem | formal-conjectures statement | Axioms |
-|---|---|---|
-| `erdos_393_not_infinitely_often_one_of_abc` | `MasserOesterle → ¬ erdos_393.variants.infinitely_often_one` (f(n) = 1 only finitely often) | propext, Classical.choice, Quot.sound |
-| `erdos_393_berend_osgood_of_abc` | `MasserOesterle → erdos_393.variants.berend_osgood` (density 0) | propext, Classical.choice, Quot.sound |
-| `erdos_393_bui_pratt_zaharescu_of_abc` | `MasserOesterle → erdos_393.variants.bui_pratt_zaharescu` (O(N^{33/34})) | propext, Classical.choice, Quot.sound |
-| the same three without `_of_abc` | from Alpöge's statement | also `sorryAx` until his proof is released |
-| `one_le_f`, `f_three`, `f_seven_le_two`, `f_le_sub_two`, `f_one` | the five `category test` theorems, with the formal-conjectures proofs | propext, Classical.choice, Quot.sound |
+**License.** Apache-2.0 (`LICENSE`). `Derivations.lean` is adapted from Daniel Veljjanoski's Apache-2.0 work. Definitions and statements copied from formal-conjectures (Google DeepMind) are under its Apache-2.0 licence.
 
-Berend–Osgood (1992) and Bui–Pratt–Zaharescu (2023) prove their variants without abc; no public Lean proof of those exists. The statements, `Set.HasDensity` (`AbcCond/FCDensity.lean`) and the five tests are copied from formal-conjectures (The Formal Conjectures Authors, Apache-2.0).
-
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `./fetch-alpoge.sh && lake exe cache get && lake build`.
-
-**License.** Apache-2.0 for `AbcCond/`. `AbcCond/Erdos393.lean` is adapted from Daniel Veljjanoski's Apache-2.0 work; its header keeps his notice and lists the changes. `AbcCond/FCDensity.lean` and parts of `AbcCond/Erdos393Variants.lean` are copied from formal-conjectures; their headers keep its notice. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
-
-Max Guillabert (CRX), 8 December 2026.
+Max Guillabert (CRX), 12 December 2026.
